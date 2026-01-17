@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Simulado – Pauta Deontológica</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #f5f7fa;
+    }
+</style>
+
+
+</head>
+<body>
+    <header class="header">
+    <div class="header-top">
+      <div class="container flex-between">
+        <div class="logo">
+          <a href="#">PAUTA DEONTOLÓGCA</a>
+        
+    </div>
+
+    <div class="header-bottom">
+      <div class="container flex-between">
+        
+        <nav class="nav">
+          <ul class="nav-list">
+
+            <li><a href="deontologia.html" class="button-primary">Entenda a Pauta Deontológica da Funcção Pública Angolana</a></li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+<div class="container my-5">
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h3 class="text-center mb-4">Simulado – Pauta Deontológica</h3>
+            
+
+            <!-- INFO -->
+            <div class="d-flex justify-content-between mb-2 fw-bold">
+                <div>Questão <span id="current">1</span>/<span id="total">10</span></div>
+                <div>⏱️ <span id="timer">10:00</span></div>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress mb-4" style="height: 20px;">
+                <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%;">
+                    0%
+                </div>
+            </div>
+
+            <!-- QUIZ -->
+            <div id="quiz"></div>
+
+            <!-- BUTTON -->
+            <div class="d-grid mt-4">
+                <button class="btn btn-primary" onclick="nextQuestion()">Próxima</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Qual das alternativas integra o conjunto de princípios fundamentais que orientam a actuação do trabalhador da Administração Pública?",
+    options: [
+      "Dedicação",
+      "Legalidade",
+      "Parcimónia",
+      "Solidariedade e Cooperação"
+    ],
+    correct: 1
+  },
+  {
+    text: "Assinale a alternativa que não integra o conjunto de princípios estruturantes da actuação ética no serviço público:",
+    options: [
+      "Neutralidade",
+      "Integridade e Responsabilidade",
+      "Cortesia e Informação",
+      "Interesse Público"
+    ],
+    correct: 2
+  },
+  {
+    text: "Qual das seguintes opções não corresponde a obrigações directamente relacionadas com o atendimento e relacionamento com os utentes dos serviços públicos?",
+    options: [
+      "Qualidade na prestação do serviço",
+      "Isenção no tratamento dos cidadãos",
+      "Reserva e Discrição",
+      "Proporcionalidade na actuação"
+    ],
+    correct: 2
+  },
+  {
+    text: "Identifique a alternativa que não se enquadra no conjunto de deveres associados à utilização de recursos e bens do Estado:",
+    options: [
+      "Parcimónia",
+      "Probidade",
+      "Solidariedade e Cooperação",
+      "Utilização criteriosa dos meios disponíveis"
+    ],
+    correct: 2
+  },
+  {
+    text: "Assinale a opção que não corresponde a deveres ligados ao aperfeiçoamento profissional do trabalhador público:",
+    options: [
+      "Actualização contínua de conhecimentos",
+      "Conhecimento das normas em vigor",
+      "Influência positiva sobre colegas e subordinados",
+      "Observância da imparcialidade"
+    ],
+    correct: 3
+  },
+  {
+    text: "Qual das seguintes alternativas não está relacionada com o dever de actuação correcta no relacionamento interno da Administração Pública?",
+    options: [
+      "Espírito de equipa",
+      "Cooperação entre colegas",
+      "Criatividade na resolução de problemas",
+      "Neutralidade política"
+    ],
+    correct: 3
+  },
+  {
+    text: "A actuação funcional deve pautar-se pela imparcialidade, objectividade e respeito pelo princípio da igualdade jurídica, afastando considerações de natureza subjectiva.",
+    options: [
+      "Dever relativo ao relacionamento interno",
+      "Princípio estruturante da actuação ética",
+      "Obrigação ligada ao atendimento ao público",
+      "Dever associado à gestão de bens públicos"
+    ],
+    correct: 1
+  },
+  {
+    text: "O exercício das funções deve orientar-se exclusivamente pela prossecução dos interesses gerais da colectividade, constituindo estes a razão última da actuação funcional.",
+    options: [
+      "Obrigação no relacionamento com os cidadãos",
+      "Princípio estruturante da actuação ética",
+      "Dever funcional interno",
+      "Dever no relacionamento com os órgãos de soberania"
+    ],
+    correct: 1
+  },
+  {
+    text: "O trabalhador deve agir sempre em conformidade com as normas jurídicas em vigor e contribuir para o reforço da consciência jurídica dos cidadãos.",
+    options: [
+      "Dever de aperfeiçoamento profissional",
+      "Princípio estruturante da actuação ética",
+      "Dever de solidariedade institucional",
+      "Dever de reserva funcional"
+    ],
+    correct: 1
+  },
+  {
+    text: "O atendimento deve ser realizado com rigor, eficiência e sentido humano, promovendo uma relação de respeito mútuo entre a Administração e os utentes.",
+    options: [
+      "Princípio estruturante da actuação ética",
+      "Obrigação no relacionamento com os cidadãos",
+      "Dever especial para com a Administração",
+      "Dever para com os órgãos de soberania"
+    ],
+    correct: 1
+  },
+  {
+    text: "É vedado ao trabalhador aceitar ou solicitar benefícios que possam comprometer a independência do seu juízo ou a credibilidade da instituição pública.",
+    options: [
+      "Princípio da legalidade",
+      "Obrigação no relacionamento com os cidadãos",
+      "Dever de probidade",
+      "Dever de lealdade"
+    ],
+    correct: 2
+  },
+  {
+    text: "Os meios utilizados na actuação administrativa devem ser adequados e proporcionais aos fins a alcançar, observando critérios técnicos e científicos.",
+    options: [
+      "Princípio estruturante da actuação ética",
+      "Obrigação no relacionamento com os cidadãos",
+      "Dever funcional interno",
+      "Dever para com os órgãos de soberania"
+    ],
+    correct: 1
+  },
+  {
+    text: "O trabalhador deve abster-se da divulgação de informações obtidas no exercício das suas funções, evitando o seu uso em benefício próprio ou de terceiros.",
+    options: [
+      "Dever relativo à gestão de recursos",
+      "Dever funcional interno",
+      "Obrigação no relacionamento com os cidadãos",
+      "Princípio estruturante da actuação ética"
+    ],
+    correct: 1
+  },
+  {
+    text: "Os bens públicos devem ser utilizados com critério, evitando desperdícios e qualquer forma de aproveitamento indevido.",
+    options: [
+      "Princípio estruturante da actuação ética",
+      "Dever funcional interno",
+      "Obrigação no relacionamento com os cidadãos",
+      "Dever para com os órgãos de soberania"
+    ],
+    correct: 1
+  },
+  {
+    text: "O trabalhador deve actuar com eficiência e objectividade no cumprimento das orientações e solicitações dos órgãos a que se encontra afecto.",
+    options: [
+      "Obrigação no relacionamento com os cidadãos",
+      "Princípio estruturante da actuação ética",
+      "Dever para com os órgãos de soberania",
+      "Dever de cooperação interna"
+    ],
+    correct: 2
+  },
+  {
+    text: "O desempenho das funções deve ser pautado pelo respeito hierárquico, espírito de missão e empenho na concretização das tarefas atribuídas.",
+    options: [
+      "Princípio estruturante da actuação ética",
+      "Dever funcional interno",
+      "Obrigação no relacionamento com os cidadãos",
+      "Dever para com os órgãos de soberania"
+    ],
+    correct: 1
+  },
+  {
+    text: "A actuação funcional deve promover a confiança dos cidadãos, a eficácia dos serviços e o prestígio das instituições públicas.",
+    options: [
+      "Princípio estruturante da actuação ética",
+      "Obrigação no relacionamento com os cidadãos",
+      "Dever funcional interno",
+      "Dever para com os órgãos de soberania"
+    ],
+    correct: 0
+  },
+  {
+    text: "Qual das alternativas integra o conjunto de princípios fundamentais que orientam a actuação ética no serviço público?",
+    options: ["Dedicação", "Cortesia e Informação", "Legalidade", "Parcimónia"],
+    correct: 2
+  },
+  {
+    text: "Assinale a alternativa que não corresponde a princípios estruturantes da actuação ética no serviço público.",
+    options: ["Neutralidade", "Integridade e Responsabilidade", "Interesse Público", "Probidade"],
+    correct: 3
+  },
+  {
+    text: "Qual das seguintes opções não se relaciona directamente com o atendimento ao cidadão?",
+    options: ["Isenção no tratamento", "Qualidade na prestação do serviço", "Cortesia no atendimento", "Reserva e Discrição"],
+    correct: 3
+  },
+  {
+    text: "Identifique o elemento que não integra os deveres associados à gestão responsável dos bens públicos.",
+    options: ["Parcimónia", "Utilização criteriosa dos recursos", "Probidade", "Competência técnica"],
+    correct: 3
+  },
+  {
+    text: "Assinale a alternativa que não se enquadra nos deveres ligados à valorização profissional do trabalhador público.",
+    options: ["Actualização permanente", "Conhecimento das normas legais", "Aperfeiçoamento técnico", "Neutralidade política"],
+    correct: 3
+  },
+  {
+    text: "Qual das alternativas não está associada ao correcto relacionamento interno na Administração Pública?",
+    options: ["Espírito de equipa", "Solidariedade profissional", "Cooperação funcional", "Isenção no atendimento ao público"],
+    correct: 3
+  },
+  {
+    text: "A actuação funcional orientada exclusivamente para os interesses gerais da colectividade corresponde a:",
+    options: ["Obrigação funcional interna", "Princípio estruturante da actuação ética", "Dever para com os cidadãos", "Dever para com os órgãos de soberania"],
+    correct: 1
+  },
+  {
+    text: "O dever de actuar sempre em conformidade com a lei enquadra-se como:",
+    options: ["Dever de aperfeiçoamento profissional", "Dever funcional interno", "Princípio estruturante da actuação ética", "Obrigação no relacionamento com os cidadãos"],
+    correct: 2
+  },
+  {
+    text: "A imparcialidade e objectividade na actuação funcional caracterizam:",
+    options: ["Dever funcional interno", "Obrigação no atendimento ao público", "Princípio estruturante da actuação ética", "Dever de cooperação institucional"],
+    correct: 2
+  },
+  {
+    text: "A proibição de aceitar benefícios que comprometam a independência funcional corresponde a:",
+    options: ["Dever de lealdade", "Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Dever de probidade"],
+    correct: 3
+  },
+  {
+    text: "O atendimento realizado com rigor, eficiência e humanização enquadra-se como:",
+    options: ["Princípio estruturante", "Obrigação no relacionamento com os cidadãos", "Dever funcional interno", "Dever para com os órgãos de soberania"],
+    correct: 1
+  },
+  {
+    text: "A adequação dos meios aos fins a alcançar caracteriza:",
+    options: ["Dever funcional interno", "Princípio estruturante", "Obrigação no relacionamento com os cidadãos", "Dever de cooperação interna"],
+    correct: 2
+  },
+  {
+    text: "O dever de não divulgar informações obtidas no exercício de funções corresponde a:",
+    options: ["Obrigação no relacionamento com os cidadãos", "Princípio estruturante", "Dever funcional interno", "Dever de solidariedade"],
+    correct: 2
+  },
+  {
+    text: "A utilização criteriosa dos recursos públicos enquadra-se como:",
+    options: ["Princípio estruturante", "Obrigação no relacionamento com os cidadãos", "Dever funcional interno", "Dever para com os órgãos de soberania"],
+    correct: 2
+  },
+  {
+    text: "O respeito hierárquico e o espírito de missão são características de:",
+    options: ["Princípio estruturante", "Dever funcional interno", "Obrigação no atendimento ao público", "Dever para com os órgãos de soberania"],
+    correct: 1
+  },
+  {
+    text: "A promoção da confiança dos cidadãos e do prestígio institucional enquadra-se como:",
+    options: ["Obrigação no relacionamento com os cidadãos", "Dever funcional interno", "Princípio estruturante da actuação ética", "Dever para com os órgãos de soberania"],
+    correct: 2
+  },
+  {
+    text: "A cooperação e entreajuda entre trabalhadores caracterizam:",
+    options: ["Obrigação no relacionamento com os cidadãos", "Dever funcional interno", "Princípio estruturante", "Dever para com os órgãos de soberania"],
+    correct: 1
+  },
+  {
+    text: "O dever de responder com eficiência às solicitações institucionais corresponde a:",
+    options: ["Dever para com os órgãos de soberania", "Princípio estruturante", "Obrigação no atendimento ao público", "Dever funcional interno"],
+    correct: 0
+  },
+  {
+    text: "A actuação livre de influências políticas ou religiosas caracteriza:",
+    options: ["Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Princípio estruturante da actuação ética", "Dever de cooperação"],
+    correct: 2
+  },
+  {
+    text: "A igualdade no tratamento dos cidadãos enquadra-se como:",
+    options: ["Obrigação no relacionamento com os cidadãos", "Dever funcional interno", "Princípio estruturante", "Dever para com os órgãos de soberania"],
+    correct: 0
+  },
+  {
+    text: "A actualização constante dos conhecimentos profissionais corresponde a:",
+    options: ["Princípio estruturante", "Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Dever para com os órgãos de soberania"],
+    correct: 1
+  },
+  {
+    text: "A actuação técnica e cientificamente fundamentada caracteriza:",
+    options: ["Obrigação no atendimento ao público", "Princípio estruturante", "Dever funcional interno", "Dever de lealdade"],
+    correct: 2
+  },
+  {
+    text: "A lealdade no cumprimento das orientações superiores enquadra-se como:",
+    options: ["Dever funcional interno", "Princípio estruturante", "Obrigação no relacionamento com os cidadãos", "Dever para com os órgãos de soberania"],
+    correct: 3
+  },
+  {
+    text: "O uso indevido de bens públicos é vedado no âmbito do dever de:",
+    options: ["Probidade", "Parcimónia", "Solidariedade", "Competência"],
+    correct: 1
+  },
+  {
+    text: "A prestação de informações claras e correctas aos cidadãos corresponde a:",
+    options: ["Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Princípio estruturante", "Dever de lealdade"],
+    correct: 1
+  },
+  {
+    text: "A actuação eficiente e objectiva independentemente de convicções pessoais caracteriza:",
+    options: ["Dever funcional interno", "Obrigação no atendimento ao público", "Princípio estruturante da actuação ética", "Dever de cooperação"],
+    correct: 2
+  },
+  {
+    text: "A criatividade na resolução de problemas administrativos enquadra-se como:",
+    options: ["Dever funcional interno", "Princípio estruturante", "Obrigação no relacionamento com os cidadãos", "Dever para com os órgãos de soberania"],
+    correct: 0
+  },
+  {
+    text: "O tratamento respeitoso entre colegas caracteriza:",
+    options: ["Obrigação no relacionamento com os cidadãos", "Dever funcional interno", "Princípio estruturante", "Dever para com os órgãos de soberania"],
+    correct: 1
+  },
+  {
+    text: "A actuação transparente e leal caracteriza:",
+    options: ["Obrigação no atendimento ao público", "Princípio estruturante da actuação ética", "Dever funcional interno", "Dever de cooperação"],
+    correct: 1
+  },
+  {
+    text: "A recusa de vantagens indevidas visa proteger:",
+    options: ["A hierarquia administrativa", "A autoridade institucional", "O interesse pessoal", "A confiança pública"],
+    correct: 3
+  },
+  {
+    text: "A boa utilização dos meios disponíveis visa assegurar:",
+    options: ["Maior poder funcional", "Interesses pessoais", "Eficiência administrativa", "Autonomia política"],
+    correct: 2
+  },
+  {
+    text: "O cumprimento rigoroso da lei no exercício de funções enquadra-se como:",
+    options: ["Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Princípio estruturante da actuação ética", "Dever para com os órgãos de soberania"],
+    correct: 2
+  },
+  {
+    text: "A postura de respeito e urbanidade no atendimento caracteriza:",
+    options: ["Princípio estruturante", "Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Dever para com os órgãos de soberania"],
+    correct: 2
+  },
+  {
+    text: "A cooperação com superiores e colegas visa essencialmente:",
+    options: ["Promoção pessoal", "Melhoria da qualidade do serviço", "Autonomia funcional", "Redução da responsabilidade"],
+    correct: 1
+  },
+  {
+    text: "A observância das normas jurídicas visa principalmente:",
+    options: ["Facilitar decisões pessoais", "Garantir justiça e legalidade", "Reduzir procedimentos", "Fortalecer interesses individuais"],
+    correct: 1
+  },
+  {
+    text: "A actuação discreta no tratamento de informações caracteriza:",
+    options: ["Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Princípio estruturante", "Dever para com os órgãos de soberania"],
+    correct: 0
+  },
+  {
+    text: "A dedicação e empenho no desempenho das funções enquadram-se como:",
+    options: ["Princípio estruturante", "Obrigação no atendimento ao público", "Dever funcional interno", "Dever para com os órgãos de soberania"],
+    correct: 2
+  },
+  {
+    text: "A prestação de serviços com eficiência e rigor visa:",
+    options: ["Benefício institucional e social", "Promoção individual", "Autonomia funcional", "Flexibilização legal"],
+    correct: 0
+  }
+];
+let index = 0;
+let score = 0;
+let time = 600;
+
+document.getElementById("total").innerText = questions.length;
+
+function loadQuestion() {
+    const q = questions[index];
+    document.getElementById("current").innerText = index + 1;
+
+    let html = `
+        <div class="mb-3 fw-bold">${q.text}</div>
+    `;
+    q.options.forEach((opt, i) => {
+        html += `
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="option" value="${i}">
+                <label class="form-check-label">${opt}</label>
+            </div>
+        `;
+    });
+    document.getElementById("quiz").innerHTML = html;
+
+    updateProgress();
+}
+
+function nextQuestion() {
+    const selected = document.querySelector('input[name="option"]:checked');
+    if (selected && parseInt(selected.value) === questions[index].correct) {
+        score++;
+    }
+
+    index++;
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function updateProgress() {
+    const percent = Math.round((index / questions.length) * 100);
+    const bar = document.getElementById("progressBar");
+    bar.style.width = percent + "%";
+    bar.innerText = percent + "%";
+}
+
+function finishQuiz() {
+    const percent = Math.round((score / questions.length) * 100);
+    document.querySelector(".card-body").innerHTML = `
+        <h3 class="text-center">Resultado Final</h3>
+        <div class="alert alert-info text-center mt-4">
+            <p><strong>Acertos:</strong> ${score}</p>
+            <p><strong>Erros:</strong> ${questions.length - score}</p>
+            <p><strong>Percentagem:</strong> ${percent}%</p>
+        </div>
+    `;
+}
+
+function timer() {
+    if (time <= 0) {
+        finishQuiz();
+        return;
+    }
+    time--;
+    const min = String(Math.floor(time / 60)).padStart(2, "0");
+    const sec = String(time % 60).padStart(2, "0");
+    document.getElementById("timer").innerText = `${min}:${sec}`;
+}
+
+setInterval(timer, 1000);
+loadQuestion();
+</script>
+
+</body>
+</html>
